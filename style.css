@@ -1,0 +1,199 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(180deg,#0d1117,#1e3c72);
+    overflow:hidden;
+}
+
+.gameArea{
+    width:420px;
+    height:700px;
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    border:4px solid rgba(255,255,255,.15);
+
+    background:
+    linear-gradient(
+        to right,
+        #222 0%,
+        #333 15%,
+        #555 15%,
+        #555 85%,
+        #333 85%,
+        #222 100%
+    );
+
+    box-shadow:
+    0 0 25px rgba(0,170,255,.4),
+    0 0 50px rgba(0,170,255,.2);
+}
+
+.gameArea::before,
+.gameArea::after{
+    content:"";
+    position:absolute;
+    top:0;
+    width:6px;
+    height:100%;
+    background:#ffd700;
+}
+
+.gameArea::before{
+    left:20px;
+}
+
+.gameArea::after{
+    right:20px;
+}
+
+.line{
+    position:absolute;
+    width:12px;
+    height:100px;
+    background:white;
+    left:204px;
+    border-radius:20px;
+}
+
+.car{
+    position:absolute;
+    width:60px;
+    height:110px;
+    left:180px;
+    bottom:100px;
+    border-radius:15px;
+
+    background:
+    linear-gradient(
+        180deg,
+        #00d4ff,
+        #0077ff
+    );
+
+    box-shadow:
+    0 0 20px #00d4ff;
+}
+
+.car::before{
+    content:"";
+    position:absolute;
+    width:40px;
+    height:25px;
+    background:rgba(255,255,255,.7);
+    top:15px;
+    left:10px;
+    border-radius:6px;
+}
+
+.enemy{
+    position:absolute;
+    width:60px;
+    height:110px;
+    border-radius:15px;
+
+    background:
+    linear-gradient(
+        180deg,
+        #ff6666,
+        #ff0000
+    );
+
+    box-shadow:
+    0 0 15px red;
+}
+
+.enemy::before{
+    content:"";
+    position:absolute;
+    width:40px;
+    height:25px;
+    background:rgba(255,255,255,.7);
+    top:15px;
+    left:10px;
+    border-radius:6px;
+}
+
+.score,
+.level{
+    position:absolute;
+    left:10px;
+    z-index:100;
+    color:white;
+    padding:10px 15px;
+    border-radius:10px;
+    background:rgba(0,0,0,.5);
+}
+
+.score{
+    top:10px;
+}
+
+.level{
+    top:60px;
+}
+
+.startScreen{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.95);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    text-align:center;
+
+    z-index:999;
+}
+
+.startScreen h1{
+    margin-bottom:15px;
+    font-size:40px;
+    text-shadow:0 0 15px #00d4ff;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+
+    color:white;
+    font-size:18px;
+
+    background:
+    linear-gradient(
+        45deg,
+        #00d4ff,
+        #0077ff
+    );
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.shake{
+    animation:shake .3s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-8px);}
+    50%{transform:translateX(8px);}
+    75%{transform:translateX(-8px);}
+    100%{transform:translateX(0);}
+}
